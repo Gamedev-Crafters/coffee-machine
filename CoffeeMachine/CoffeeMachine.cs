@@ -3,8 +3,7 @@
 public class CoffeeMachine
 {
     private readonly IDrinkMaker _drinkMaker;
-    private bool isCoffee;
-    private bool isTea;
+    private char Drink = '\0';
 
     public CoffeeMachine(IDrinkMaker drinkMaker)
     {
@@ -13,17 +12,16 @@ public class CoffeeMachine
 
     public void SelectCoffee()
     {
-        isCoffee = true;
+        Drink = 'C';
     }
     
     public void SelectTea()
     {
-        isTea = true;
+        Drink = 'T';
     }
 
     public void MakeDrink()
     {
-        if(isCoffee) _drinkMaker.Execute("C::");
-        if(isTea) _drinkMaker.Execute("T::");
+        if(Drink != '\0') _drinkMaker.Execute(Drink + "::");
     }
 }

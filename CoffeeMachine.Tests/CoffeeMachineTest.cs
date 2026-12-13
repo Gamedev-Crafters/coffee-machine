@@ -48,5 +48,22 @@ namespace CoffeeMachine.Tests
             // Assert
             drinkMaker.Received(1).Execute("T::");
         }
+        
+        [Test]
+        public void TeaForCoffeeNoSugar()
+        {
+            // Arrange
+            var drinkMaker = Substitute.For<IDrinkMaker>();
+            var coffeeMachine = new CoffeeMachine(drinkMaker);
+            coffeeMachine.SelectTea();
+            coffeeMachine.SelectCoffee();
+            
+            // Act
+            coffeeMachine.MakeDrink();
+            
+            // Assert
+            drinkMaker.DidNotReceive().Execute("T::");
+            drinkMaker.Received(1).Execute("C::");
+        }
     }
 }
