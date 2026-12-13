@@ -21,6 +21,11 @@ public class CoffeeMachine
     {
         _drink = 'T';
     }
+    
+    public void SelectChocolate()
+    {
+        _drink = 'H';
+    }
 
     public void MakeDrink()
     {

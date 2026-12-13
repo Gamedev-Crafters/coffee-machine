@@ -50,6 +50,21 @@ namespace CoffeeMachine.Tests
         }
         
         [Test]
+        public void ChocolateNoSugar()
+        {
+            // Arrange
+            var drinkMaker = Substitute.For<IDrinkMaker>();
+            var coffeeMachine = new CoffeeMachine(drinkMaker);
+            coffeeMachine.SelectChocolate();
+            
+            // Act
+            coffeeMachine.MakeDrink();
+            
+            // Assert
+            drinkMaker.Received(1).Execute("H::");
+        }
+        
+        [Test]
         public void TeaForCoffeeNoSugar()
         {
             // Arrange
