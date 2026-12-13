@@ -19,6 +19,20 @@ namespace CoffeeMachine.Tests
             // Assert
             drinkMaker.Received(1).Execute("C::");
         }
+        
+        [Test]
+        public void NoDrink()
+        {
+            // Arrange
+            var drinkMaker = Substitute.For<IDrinkMaker>();
+            var coffeeMachine = new CoffeeMachine(drinkMaker);
+            
+            // Act
+            coffeeMachine.MakeDrink();
+            
+            // Assert
+            drinkMaker.DidNotReceiveWithAnyArgs().Execute(Arg.Any<string>());
+        }
     }
 
     public interface IDrinkMaker
@@ -29,6 +43,7 @@ namespace CoffeeMachine.Tests
     public class CoffeeMachine
     {
         private readonly IDrinkMaker _drinkMaker;
+        private bool isCoffee;
 
         public CoffeeMachine(IDrinkMaker drinkMaker)
         {
@@ -37,12 +52,12 @@ namespace CoffeeMachine.Tests
 
         public void SelectCoffee()
         {
-            
+            isCoffee = true;
         }
 
         public void MakeDrink()
         {
-            _drinkMaker.Execute("C::");
+            if(isCoffee) _drinkMaker.Execute("C::");
         }
     }
 }

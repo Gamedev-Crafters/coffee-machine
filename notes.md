@@ -8,4 +8,7 @@
    5. MakeDrink()
    6. AddMoney(decimal amount)
 2. Casos de uso:
-   1. El usuario selecciona un café solo.
+   1. El usuario pide un café sin azucar.
+   2. El usuario no pide nada. 
+   3. El usuario pide té sin azucar.
+   4. El usuario pide chocolate sin azucar.
