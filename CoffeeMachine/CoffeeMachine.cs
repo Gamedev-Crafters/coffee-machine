@@ -2,8 +2,10 @@
 
 public class CoffeeMachine
 {
+    private const char NoDrink = '\0';
+    
     private readonly IDrinkMaker _drinkMaker;
-    private char Drink = '\0';
+    private char _drink = NoDrink;
 
     public CoffeeMachine(IDrinkMaker drinkMaker)
     {
@@ -12,16 +14,17 @@ public class CoffeeMachine
 
     public void SelectCoffee()
     {
-        Drink = 'C';
+        _drink = 'C';
     }
     
     public void SelectTea()
     {
-        Drink = 'T';
+        _drink = 'T';
     }
 
     public void MakeDrink()
     {
-        if(Drink != '\0') _drinkMaker.Execute(Drink + "::");
+        if (_drink == NoDrink) return;
+        _drinkMaker.Execute(_drink + "::");
     }
 }
