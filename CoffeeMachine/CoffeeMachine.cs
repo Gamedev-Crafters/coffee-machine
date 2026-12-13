@@ -15,15 +15,15 @@ public class CoffeeMachine
     {
         isCoffee = true;
     }
+    
+    public void SelectTea()
+    {
+        isTea = true;
+    }
 
     public void MakeDrink()
     {
         if(isCoffee) _drinkMaker.Execute("C::");
         if(isTea) _drinkMaker.Execute("T::");
-    }
-
-    public void SelectTea()
-    {
-        isTea = true;
     }
 }
