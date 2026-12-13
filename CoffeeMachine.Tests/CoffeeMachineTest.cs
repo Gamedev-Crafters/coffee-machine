@@ -6,6 +6,20 @@ namespace CoffeeMachine.Tests
     public class CoffeeMachineTest
     {
         [Test]
+        public void NoDrink()
+        {
+            // Arrange
+            var drinkMaker = Substitute.For<IDrinkMaker>();
+            var coffeeMachine = new CoffeeMachine(drinkMaker);
+            
+            // Act
+            coffeeMachine.MakeDrink();
+            
+            // Assert
+            drinkMaker.DidNotReceiveWithAnyArgs().Execute(Arg.Any<string>());
+        }
+        
+        [Test]
         public void CoffeeNoSugar()
         {
             // Arrange
@@ -21,17 +35,18 @@ namespace CoffeeMachine.Tests
         }
         
         [Test]
-        public void NoDrink()
+        public void TeaNoSugar()
         {
             // Arrange
             var drinkMaker = Substitute.For<IDrinkMaker>();
             var coffeeMachine = new CoffeeMachine(drinkMaker);
+            coffeeMachine.SelectTea();
             
             // Act
             coffeeMachine.MakeDrink();
             
             // Assert
-            drinkMaker.DidNotReceiveWithAnyArgs().Execute(Arg.Any<string>());
+            drinkMaker.Received(1).Execute("T::");
         }
     }
 }
