@@ -34,30 +34,4 @@ namespace CoffeeMachine.Tests
             drinkMaker.DidNotReceiveWithAnyArgs().Execute(Arg.Any<string>());
         }
     }
-
-    public interface IDrinkMaker
-    {
-        void Execute(string command);
-    }
-
-    public class CoffeeMachine
-    {
-        private readonly IDrinkMaker _drinkMaker;
-        private bool isCoffee;
-
-        public CoffeeMachine(IDrinkMaker drinkMaker)
-        {
-            _drinkMaker = drinkMaker;
-        }
-
-        public void SelectCoffee()
-        {
-            isCoffee = true;
-        }
-
-        public void MakeDrink()
-        {
-            if(isCoffee) _drinkMaker.Execute("C::");
-        }
-    }
 }
